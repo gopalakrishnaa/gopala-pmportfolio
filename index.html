@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gopalakrishna Anegundi — AI Product Manager</title>
+<meta name="description" content="AI Product Manager building LLM & agentic AI products. 6 years across product, community, and growth — Prajna, Wikimedia Commons, Quora.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: #07070f;
+    color: #f5f5f7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(120, 140, 255, 0.4); }
+
+  /* ---------- animated mesh backdrop ---------- */
+  .mesh { position: fixed; inset: 0; z-index: -2; filter: blur(60px) saturate(1.5); }
+  .blob {
+    position: absolute; border-radius: 50%; opacity: 0.8;
+    width: max(52vmin, 400px); aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .blob:nth-child(1) { left: 12%; top: 8%;  background: radial-gradient(circle, #ff5e7e, transparent 70%); animation-delay: 0s; }
+  .blob:nth-child(2) { left: 90%; top: 20%; background: radial-gradient(circle, #4d9fff, transparent 70%); animation-delay: -6s; }
+  .blob:nth-child(3) { left: 20%; top: 55%; background: radial-gradient(circle, #9d5cff, transparent 70%); animation-delay: -12s; }
+  .blob:nth-child(4) { left: 84%; top: 68%; background: radial-gradient(circle, #2fd4a7, transparent 70%); animation-delay: -18s; }
+  .blob:nth-child(5) { left: 50%; top: 95%; background: radial-gradient(circle, #ffb84d, transparent 70%); animation-delay: -9s; }
+  @keyframes drift {
+    0%   { transform: translate(-50%, -50%) scale(1); }
+    50%  { transform: translate(calc(-50% + 7vw), calc(-50% - 5vh)) scale(1.12); }
+    100% { transform: translate(calc(-50% - 6vw), calc(-50% + 6vh)) scale(0.94); }
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  /* ---------- shared glass material dressing ---------- */
+  .glass, .glass-static {
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(14, 14, 24, 0.22), rgba(14, 14, 24, 0.38));
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -8px 20px rgba(255, 255, 255, 0.05),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .glass-static {
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 50; border-radius: 999px;
+    padding: 10px 10px;
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap; max-width: calc(100vw - 24px);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: rgba(245,245,247,0.82); text-decoration: none;
+    font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em;
+    padding: 8px 15px; border-radius: 999px; transition: background 0.25s, color 0.25s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  nav a.brand { font-weight: 800; color: #fff; padding-left: 12px; }
+
+  /* ---------- hero ---------- */
+  header { min-height: 100svh; display: grid; place-items: center; padding: 120px 0 70px; }
+  .hero { text-align: center; max-width: 860px; margin: 0 auto; }
+  .hero .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px; padding: 9px 18px;
+    font-size: 13px; font-weight: 600; color: rgba(245,245,247,0.85);
+  }
+  .hero .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #2fd4a7; box-shadow: 0 0 12px #2fd4a7; }
+  .hero h1 {
+    margin-top: 26px; font-size: clamp(42px, 7.5vw, 84px);
+    font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(92deg, #ff5e7e, #9d5cff 45%, #4d9fff 80%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.tag {
+    margin: 22px auto 0; max-width: 640px;
+    font-size: clamp(16px, 2.2vw, 19px); line-height: 1.6; color: rgba(245,245,247,0.68);
+  }
+  .hero .cta-row { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 999px; text-decoration: none;
+    font-size: 15px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: #f5f5f7; color: #0a0a12; box-shadow: 0 12px 30px rgba(245,245,247,0.18); }
+  .btn-glass { color: #fff; }
+
+  .stats {
+    margin-top: 58px; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .stat { padding: 20px 14px; text-align: center; border-radius: 22px; }
+  .stat b { display: block; font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+  .stat span { display: block; margin-top: 5px; font-size: 12.5px; color: rgba(245,245,247,0.6); font-weight: 600; }
+
+  /* ---------- sections ---------- */
+  section { padding: 68px 0; }
+  .sec-label {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(245,245,247,0.5);
+  }
+  h2.sec-title { margin-top: 10px; font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; }
+
+  /* skills */
+  .skill-grid { margin-top: 34px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .skill-card { padding: 26px 24px; border-radius: 24px; }
+  .skill-card h3 { font-size: 17px; font-weight: 750; display: flex; align-items: center; gap: 10px; }
+  .skill-card .ico {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px;
+    background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12.5px; font-weight: 600; color: rgba(245,245,247,0.85);
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+
+  /* experience */
+  .xp-list { margin-top: 34px; display: grid; gap: 18px; }
+  .xp { padding: 28px 26px; border-radius: 24px; }
+  .xp .top { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+  .xp h3 { font-size: 19px; font-weight: 750; letter-spacing: -0.01em; }
+  .xp .org { color: rgba(245,245,247,0.62); font-weight: 600; font-size: 14.5px; margin-top: 3px; }
+  .xp .when {
+    font-size: 12.5px; font-weight: 700; color: rgba(245,245,247,0.75);
+    padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,0.08);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+    white-space: nowrap;
+  }
+  .xp ul { margin: 15px 0 0 18px; display: grid; gap: 8px; }
+  .xp li { font-size: 14.5px; line-height: 1.6; color: rgba(245,245,247,0.72); }
+  .xp li::marker { color: #9d5cff; }
+  .xp li b { color: rgba(245,245,247,0.95); font-weight: 650; }
+
+  /* projects */
+  .proj-grid { margin-top: 34px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .proj { padding: 28px 26px; border-radius: 24px; display: flex; flex-direction: column; }
+  .proj .badge {
+    align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px; color: #07070f;
+  }
+  .proj:nth-child(1) .badge { background: linear-gradient(90deg, #ff5e7e, #ffb84d); }
+  .proj:nth-child(2) .badge { background: linear-gradient(90deg, #4d9fff, #2fd4a7); }
+  .proj h3 { margin-top: 16px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .proj p { margin-top: 10px; font-size: 14.5px; line-height: 1.65; color: rgba(245,245,247,0.7); flex: 1; }
+  .proj .facts { margin-top: 18px; display: grid; gap: 9px; }
+  .proj .fact { display: flex; gap: 10px; font-size: 13.5px; color: rgba(245,245,247,0.78); line-height: 1.5; }
+  .proj .fact::before { content: "◆"; color: #9d5cff; font-size: 10px; margin-top: 4px; }
+
+  /* education */
+  .edu-grid { margin-top: 34px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  .edu { padding: 24px 22px; border-radius: 22px; }
+  .edu h3 { font-size: 15.5px; font-weight: 750; line-height: 1.4; }
+  .edu p { margin-top: 7px; font-size: 13.5px; color: rgba(245,245,247,0.62); line-height: 1.55; }
+  .edu .yr { margin-top: 12px; display: inline-block; font-size: 12px; font-weight: 700; color: rgba(245,245,247,0.8);
+    padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.08);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+
+  /* contact */
+  .contact-card { margin-top: 34px; padding: 46px 34px; border-radius: 30px; text-align: center; }
+  .contact-card h3 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: -0.025em; }
+  .contact-card p { margin: 14px auto 0; max-width: 480px; font-size: 15.5px; line-height: 1.6; color: rgba(245,245,247,0.68); }
+  .contact-card .cta-row { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { padding: 34px 0 44px; text-align: center; font-size: 13px; color: rgba(245,245,247,0.42); }
+  footer a { color: rgba(245,245,247,0.6); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mesh" aria-hidden="true">
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<nav class="glass" id="nav" aria-label="Primary">
+  <a class="brand" href="#top">Gopala</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <span class="pill glass" id="pill"><span class="dot"></span> Open to remote · Bengaluru, India</span>
+    <h1>Gopalakrishna Anegundi<br><span class="grad">AI Product Manager</span></h1>
+    <p class="tag">LLM &amp; agentic AI products · multilingual &amp; community platforms. 6 years across product, community, and growth — shipping AI products since 2023, from a live civic AI platform on Claude to the Wikimedia Commons Android app.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="mailto:bhat.gka666@gmail.com">Get in touch</a>
+      <a class="btn btn-glass glass" href="https://linkedin.com/in/gopalakrishna-anegundi" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat glass-static reveal"><b>6 yrs</b><span>Product · Community · Growth</span></div>
+      <div class="stat glass-static reveal"><b>9</b><span>Languages in prod AI pipeline</span></div>
+      <div class="stat glass-static reveal"><b>14</b><span>Indian languages researched</span></div>
+      <div class="stat glass-static reveal"><b>30%</b><span>Retention lift shipped</span></div>
+      <div class="stat glass-static reveal"><b>25+</b><span>Countries of contributors led</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Core Skills</div>
+      <h2 class="sec-title">What I bring to the table</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card glass-static reveal">
+        <h3><span class="ico">🤖</span> AI &amp; GenAI</h3>
+        <div class="chips">
+          <span class="chip">LLM product design</span><span class="chip">Claude API (production)</span>
+          <span class="chip">Prompt engineering</span><span class="chip">Agentic workflows</span>
+          <span class="chip">AI evaluation</span><span class="chip">Anti-hallucination design</span>
+          <span class="chip">Multilingual NER</span><span class="chip">RAG</span>
+          <span class="chip">n8n</span><span class="chip">Claude Code</span>
+          <span class="chip">ChatGPT</span><span class="chip">Gemini</span>
+        </div>
+      </div>
+      <div class="skill-card glass-static reveal">
+        <h3><span class="ico">🧭</span> Product Management</h3>
+        <div class="chips">
+          <span class="chip">PRD writing</span><span class="chip">Product strategy</span>
+          <span class="chip">Roadmap planning</span><span class="chip">Backlog management</span>
+          <span class="chip">Feature prioritization</span><span class="chip">Go-to-market</span>
+          <span class="chip">Pricing &amp; unit economics</span><span class="chip">Agile / Scrum</span>
+          <span class="chip">Sprint planning</span><span class="chip">User story mapping</span>
+        </div>
+      </div>
+      <div class="skill-card glass-static reveal">
+        <h3><span class="ico">🔍</span> Research &amp; UX</h3>
+        <div class="chips">
+          <span class="chip">User interviews</span><span class="chip">Usability testing</span>
+          <span class="chip">Personas &amp; journey mapping</span><span class="chip">Multilingual research (14 languages)</span>
+          <span class="chip">Competitive analysis</span><span class="chip">Design thinking</span>
+        </div>
+      </div>
+      <div class="skill-card glass-static reveal">
+        <h3><span class="ico">📊</span> Data &amp; Analytics</h3>
+        <div class="chips">
+          <span class="chip">KPI definition &amp; tracking</span><span class="chip">Retention &amp; engagement metrics</span>
+          <span class="chip">A/B testing</span><span class="chip">SQL / PostgreSQL</span>
+          <span class="chip">Superset dashboards</span>
+        </div>
+      </div>
+      <div class="skill-card glass-static reveal">
+        <h3><span class="ico">🛠️</span> Tools</h3>
+        <div class="chips">
+          <span class="chip">Jira</span><span class="chip">Figma</span><span class="chip">GitHub</span>
+          <span class="chip">Notion</span><span class="chip">Asana</span><span class="chip">Whimsical</span>
+          <span class="chip">Zendesk</span><span class="chip">Python</span><span class="chip">TypeScript</span>
+          <span class="chip">HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Professional Experience</div>
+      <h2 class="sec-title">Where I've shipped</h2>
+    </div>
+    <div class="xp-list">
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Founder &amp; Product Lead</h3><div class="org">Prajna — open-source civic AI platform · Remote</div></div>
+          <span class="when">2025 – Present</span>
+        </div>
+        <ul>
+          <li>Built and deployed a <b>production AI pipeline on Anthropic's Claude API</b> extracting structured case timelines from unstructured Indian legal news and court records across <b>9 Indian languages</b> — zero to live deployment.</li>
+          <li>Designed <b>anti-hallucination guardrails</b>: temperature-zero extraction with mandatory source quotes, confidence scoring, and a human moderation queue with full audit trail.</li>
+          <li>Privacy by design: HMAC-SHA256 pseudonyms for victims, automatic suppression of cases involving minors, and a <b>DPDP Act 2023 compliant</b> erasure workflow.</li>
+          <li>Owned product scope and data architecture end to end — Kafka, PostgreSQL, OpenSearch, 8 source adapters — iterating on real user testing.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Community &amp; Product Manager</h3><div class="org">Nadi Stuti — river ecology nonprofit · Remote</div></div>
+          <span class="when">Oct 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Running <b>LLM tools in production</b> (Claude, ChatGPT, Gemini, n8n) to improve community operations, content workflows, and knowledge discovery.</li>
+          <li>Conducting audience research to set product direction, applying AI PM frameworks from BITSoM to live product decisions.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Product Manager</h3><div class="org">Wikimedia Commons Android App · Remote</div></div>
+          <span class="when">Feb 2025 – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Authored PRDs that turned contributor feedback and bug reports into scoped engineering specs for a distributed team across <b>25+ countries</b>.</li>
+          <li>Managed and prioritized a multi-contributor GitHub backlog, balancing user-reported issues, platform goals, and release timelines.</li>
+          <li>Worked daily with engineering, design, and QA contributors to track progress, unblock work, and hold delivery quality.</li>
+          <li>Synthesized feedback from GitHub discussions, mailing lists, and forums into roadmap inputs and shipped improvements.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Product Researcher</h3><div class="org">Centre for Internet and Society · Remote</div></div>
+          <span class="when">May 2024 – Dec 2024</span>
+        </div>
+        <ul>
+          <li>Ran structured user research on Wikimedia mobile apps across <b>14 Indian languages</b>; findings drove UI/UX fixes and roadmap decisions.</li>
+          <li>Facilitated workshops with <b>200+ university students</b> to gather product feedback and onboard contributors.</li>
+          <li>Turned qualitative and quantitative findings into recommendation reports adopted by product and editorial stakeholders.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Product &amp; Engagement Manager</h3><div class="org">Aurhum — AI mental wellness SaaS</div></div>
+          <span class="when">Feb 2023 – Jan 2024</span>
+        </div>
+        <ul>
+          <li>Co-led development of the platform's <b>AI chatbot</b>: persona definition, feature scoping, and iteration on user behaviour data.</li>
+          <li>Redesigned onboarding and engagement flows with KPIs tracked throughout — <b>user retention rose 30%</b>.</li>
+          <li>Ran market and competitive research; bridged engineering, marketing, and clinical advisory stakeholders across the lifecycle.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Community Manager, Quora Kannada</h3><div class="org">Quora Inc. · Remote, global team</div></div>
+          <span class="when">Aug 2019 – Sep 2022</span>
+        </div>
+        <ul>
+          <li>Worked directly with <b>Quora's ML and product teams</b> to tag and classify content that trained the recommendation algorithm serving tens of millions of users.</li>
+          <li>Interviewed 30+ users one on one to identify engagement drivers; programs built on those findings <b>lifted monthly retention 7%</b>.</li>
+          <li>Sustained <b>98% SLA compliance</b> at scale and escalated adversarial behaviour to trust-and-safety and ML teams.</li>
+        </ul>
+      </article>
+
+      <article class="xp glass-static reveal">
+        <div class="top">
+          <div><h3>Community Advocate</h3><div class="org">Kannada Wikimedia, Centre for Internet and Society</div></div>
+          <span class="when">Aug 2017 – Jul 2019</span>
+        </div>
+        <ul>
+          <li>Coordinated <b>Project Tiger</b>, a nationwide content program producing <b>5,000+ new Wikipedia articles</b> across Indian languages against tracked KPIs.</li>
+          <li>Negotiated and signed an MoU with Kannada University Hampi to release educational content under open license.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Selected Projects</div>
+      <h2 class="sec-title">Flagship work</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj glass-static reveal">
+        <span class="badge">Live · Founder</span>
+        <h3>Prajna — Civic AI Platform</h3>
+        <p>Open-source platform on Anthropic's Claude API that extracts structured legal case timelines from unstructured Indian news and court records in 9 languages — with anti-hallucination guardrails, privacy-first architecture, and DPDP Act 2023 compliance built in.</p>
+        <div class="facts">
+          <div class="fact">Temperature-zero extraction, mandatory source quote per event, confidence scoring</div>
+          <div class="fact">HMAC-SHA256 victim pseudonyms; auto-suppression for minors</div>
+          <div class="fact">Kafka · PostgreSQL · OpenSearch · 8 source adapters</div>
+        </div>
+      </div>
+      <div class="proj glass-static reveal">
+        <span class="badge">BITSoM Capstone · 2026</span>
+        <h3>AstraVoice — Healthcare AI</h3>
+        <p>Four-module multilingual AI communication layer for Indian hospitals: doctor-side translation copilot, WhatsApp voice agent in 12 languages, IVR help desk, and an ASHA field-worker assistant — grounded in primary research with practicing doctors.</p>
+        <div class="facts">
+          <div class="fact">North-star: Patient Comprehension Lift, 40% target via explain-back scoring</div>
+          <div class="fact">Hybrid SaaS + usage pricing → ₹38L ARR Y1, ₹2.4Cr Y3 at 15x LTV/CAC</div>
+          <div class="fact">Four-quarter roadmap: 3-hospital pilot → government tender</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Education &amp; Certifications</div>
+      <h2 class="sec-title">Always learning</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu glass-static reveal">
+        <h3>Product Management in Generative &amp; Agentic AI</h3>
+        <p>BITSoM / Masai School — LLM product design, agent architectures, prompt engineering, n8n, responsible AI.</p>
+        <span class="yr">Jul 2026 (expected)</span>
+      </div>
+      <div class="edu glass-static reveal">
+        <h3>Bachelor of Computer Applications</h3>
+        <p>Manipal University Jaipur.</p>
+        <span class="yr">2026 (in progress)</span>
+      </div>
+      <div class="edu glass-static reveal">
+        <h3>Bachelor of Science</h3>
+        <p>St. Aloysius College, Mangaluru.</p>
+        <span class="yr">2016</span>
+      </div>
+      <div class="edu glass-static reveal">
+        <h3>Google Project Management Certificate</h3>
+        <p>Agile, planning &amp; execution.</p>
+        <span class="yr">2022 – 2023</span>
+      </div>
+      <div class="edu glass-static reveal">
+        <h3>Product Management Fellowship</h3>
+        <p>NextLeap — discovery, research &amp; data analysis.</p>
+        <span class="yr">2022 – 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card glass-static reveal">
+      <h3>Let's build something that ships.</h3>
+      <p>Open to AI PM roles — remote or Bengaluru. If you're working on LLM products, multilingual platforms, or community-driven ecosystems, I'd love to talk.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="mailto:bhat.gka666@gmail.com">bhat.gka666@gmail.com</a>
+        <a class="btn btn-glass glass-static" href="https://linkedin.com/in/gopalakrishna-anegundi" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-glass glass-static" href="tel:+918884244408">+91 88842 44408</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 Gopalakrishna Anegundi · Built with liquid glass · <a href="https://github.com/deepika-builds/liquid-glass" target="_blank" rel="noopener">refraction library</a>
+  </div>
+</footer>
+
+<script src="liquid-glass.js"></script>
+<script>
+  // Real refraction on small chrome only (nav, pill, hero glass button) —
+  // large panels use the frosted .glass-static dressing to stay cheap.
+  document.querySelectorAll("nav.glass, .pill.glass, .btn.glass").forEach((el) => {
+    liquidGlass(el, { scale: -70, chroma: 2, blur: 4 });
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
