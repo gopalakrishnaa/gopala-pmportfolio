@@ -19,7 +19,7 @@
   ::selection { background: rgba(120, 140, 255, 0.4); }
 
   /* ---------- animated mesh backdrop ---------- */
-  .mesh { position: fixed; inset: 0; z-index: -2; filter: blur(60px) saturate(1.5); }
+  .mesh { position: fixed; inset: 0; z-index: -2; filter: blur(60px) saturate(1.5) hue-rotate(var(--hue, 0deg)); }
   .blob {
     position: absolute; border-radius: 50%; opacity: 0.8;
     width: max(52vmin, 400px); aspect-ratio: 1;
@@ -108,9 +108,16 @@
     padding: 14px 26px; border-radius: 999px; text-decoration: none;
     font-size: 15px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
   }
-  .btn:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-3px) scale(1.045); }
+  .btn:active { transform: translateY(-1px) scale(0.98); }
   .btn-solid { background: #f5f5f7; color: #0a0a12; box-shadow: 0 12px 30px rgba(245,245,247,0.18); }
+  .btn-solid:hover { box-shadow: 0 18px 44px rgba(245,245,247,0.32); }
   .btn-glass { color: #fff; }
+  .btn-glass:hover { box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      0 0 24px rgba(157, 92, 255, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
 
   .stats {
     margin-top: 58px; display: grid; gap: 16px;
@@ -164,17 +171,30 @@
   /* projects */
   .proj-grid { margin-top: 34px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .proj { padding: 28px 26px; border-radius: 24px; display: flex; flex-direction: column; }
-  a.proj { color: inherit; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; }
+  a.proj { color: inherit; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; cursor: pointer; }
   a.proj:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px) scale(1.015);
     box-shadow:
       0 30px 70px rgba(0, 0, 0, 0.55),
+      0 0 34px rgba(255, 94, 126, 0.28),
       inset 0 1px 1px rgba(255, 255, 255, 0.55),
       inset 0 -8px 20px rgba(255, 255, 255, 0.07),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.24);
   }
-  .proj .ext { font-size: 15px; color: rgba(245,245,247,0.55); }
-  a.proj:hover .ext { color: #fff; }
+  .proj .ext { display: inline-block; font-size: 15px; color: rgba(245,245,247,0.55); transition: transform 0.25s, color 0.25s; }
+  a.proj:hover .ext { color: #fff; transform: translate(3px, -3px); }
+  .link-hint {
+    margin-top: 20px; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 700; color: rgba(245,245,247,0.85);
+    padding: 9px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.09);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16), inset 0 1px 0 rgba(255,255,255,0.16);
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+  .link-hint .arr { display: inline-block; transition: transform 0.25s; }
+  a.proj:hover .link-hint { background: #f5f5f7; color: #0a0a12; transform: scale(1.05); }
+  a.proj:hover .link-hint .arr { transform: translateX(4px); }
   .proj .badge {
     align-self: flex-start; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     padding: 5px 12px; border-radius: 999px; color: #07070f;
@@ -203,8 +223,8 @@
   .contact-card .cta-row { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
   footer { padding: 34px 0 44px; text-align: center; font-size: 13px; color: rgba(245,245,247,0.42); }
-  footer a { color: rgba(245,245,247,0.6); text-decoration: none; }
-  footer a:hover { color: #fff; }
+  footer a { color: rgba(245,245,247,0.6); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(245,245,247,0.3); transition: color 0.2s; }
+  footer a:hover { color: #fff; text-decoration-color: #fff; }
 
   /* reveal on scroll */
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -418,6 +438,7 @@
           <div class="fact">HMAC-SHA256 victim pseudonyms; auto-suppression for minors</div>
           <div class="fact">Kafka · PostgreSQL · OpenSearch · 8 source adapters</div>
         </div>
+        <span class="link-hint">Visit live site <span class="arr">→</span></span>
       </a>
       <div class="proj glass-static reveal">
         <span class="badge">BITSoM Capstone · 2026</span>
@@ -502,6 +523,17 @@
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // background hue rotates with scroll — full spectrum over the page
+  const mesh = document.querySelector(".mesh");
+  const updateHue = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const hue = max > 0 ? (window.scrollY / max) * 360 : 0;
+    mesh.style.setProperty("--hue", hue.toFixed(1) + "deg");
+  };
+  window.addEventListener("scroll", updateHue, { passive: true });
+  window.addEventListener("resize", updateHue, { passive: true });
+  updateHue();
 </script>
 </body>
 </html>
